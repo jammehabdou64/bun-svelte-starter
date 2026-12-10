@@ -14,9 +14,9 @@ export class RegisteredUserController extends Controller {
     const { name, email, password } = await request.validated();
 
     const user = await User.create({
-      name: name,
-      email: email,
-      password: password,
+      name,
+      email,
+      password,
     });
     await Auth.login(user);
     defer(async () => {
