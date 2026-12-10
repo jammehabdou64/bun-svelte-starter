@@ -1,11 +1,11 @@
 import { Auth, FormRequest } from "javel-jcc";
 
 export class ProfileUpdateRequest extends FormRequest {
-  override authorize(): boolean {
+  authorize(): boolean {
     return true;
   }
 
-  override async rules() {
+  async rules() {
     const user = await Auth.user(this);
     const id = user?.getAuthIdentifier() ?? "0";
     return {

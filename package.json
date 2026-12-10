@@ -12,17 +12,17 @@
   },
   "devDependencies": {
     "@types/bun": "latest",
-    "svelte-check": "^4.7.8"
+    "svelte-check": "^4.7.9"
   },
   "dependencies": {
     "@inertiajs/svelte": "^3.11.0",
     "@inertiajs/vite": "^3.11.0",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
-    "axios": "^1.21.1",
-    "javel-jcc": "0.0.4",
+    "axios": "^1.22.0",
+    "javel-jcc": "0.0.8",
     "laravel-vite-plugin": "^3.2.1",
-    "svelte": "^5.57.3",
-    "vite": "^8.3.8"
+    "svelte": "^5.60.2",
+    "vite": "^8.4.2"
   }
 }

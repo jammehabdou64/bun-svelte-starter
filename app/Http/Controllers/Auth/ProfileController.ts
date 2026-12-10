@@ -1,7 +1,7 @@
 import { Action, Auth, Controller, Hash, Inject, Inertia } from "javel-jcc";
-import { DeleteAccountRequest } from "../Requests/DeleteAccountRequest";
-import { PasswordUpdateRequest } from "../Requests/PasswordUpdateRequest";
-import { ProfileUpdateRequest } from "../Requests/ProfileUpdateRequest";
+import { DeleteAccountRequest } from "../../Requests/DeleteAccountRequest";
+import { PasswordUpdateRequest } from "../../Requests/PasswordUpdateRequest";
+import { ProfileUpdateRequest } from "../../Requests/ProfileUpdateRequest";
 
 @Inject()
 export class ProfileController extends Controller {

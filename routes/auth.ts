@@ -4,10 +4,10 @@ import { AuthenticatedSessionController } from "javel-jcc/Auth/Controllers/Authe
 import { PasswordResetLinkController } from "javel-jcc/Auth/Controllers/PasswordResetLinkController";
 import { NewPasswordController } from "javel-jcc/Auth/Controllers/NewPasswordController";
 import { EmailVerificationPromptController } from "javel-jcc/Auth/Controllers/EmailVerificationPromptController";
-import { RegisteredUserController } from "@Controllers/RegisteredUserController";
 import { EmailVerificationNotificationController } from "javel-jcc/Auth/Controllers/EmailVerificationNotificationController";
 import { VerifyEmailController } from "javel-jcc/Auth/Controllers/VerifyEmailController";
-import { ProfileController } from "@Controllers/ProfileController";
+import { RegisteredUserController } from "@Controllers/Auth/RegisteredUserController";
+import { ProfileController } from "@Controllers/Auth/ProfileController";
 
 Route.get("/login", [AuthenticatedSessionController, "create"])
   .middleware("guest")

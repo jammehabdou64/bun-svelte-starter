@@ -1,6 +1,6 @@
 import { Action, Auth, Controller, Inject, Inertia } from "javel-jcc";
-import { User } from "../../Models/User";
-import { RegisterRequest } from "../Requests/RegisterRequest";
+import { User } from "../../../Models/User";
+import { RegisterRequest } from "../../Requests/RegisterRequest";
 
 @Inject()
 export class RegisteredUserController extends Controller {

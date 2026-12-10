@@ -4,7 +4,7 @@ import { setRouteRouter } from "javel-jcc/Support/Facades/Route";
 import { setUrlGenerator } from "javel-jcc/Support/Facades/URL";
 
 export class RouteServiceProvider extends ServiceProvider {
-  override async register(): Promise<void> {
+  async register(): Promise<void> {
     const router = this.app.router();
     setRouteRouter(router);
     setUrlGenerator(
@@ -15,7 +15,7 @@ export class RouteServiceProvider extends ServiceProvider {
     );
   }
 
-  override async boot(): Promise<void> {
+  async boot(): Promise<void> {
     await this.mapApiRoutes();
     await this.mapWebRoutes();
   }

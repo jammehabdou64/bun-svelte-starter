@@ -1,11 +1,11 @@
 import { FormRequest } from "javel-jcc";
 
 export class RegisterRequest extends FormRequest {
-  override authorize(): boolean {
+  authorize(): boolean {
     return true;
   }
 
-  override rules() {
+  rules() {
     return {
       name: "required",
       email: "required|email|unique:users,email",

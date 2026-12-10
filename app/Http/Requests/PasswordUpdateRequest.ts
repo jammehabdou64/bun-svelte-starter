@@ -1,11 +1,11 @@
 import { FormRequest } from "javel-jcc";
 
 export class PasswordUpdateRequest extends FormRequest {
-  override authorize(): boolean {
+  authorize(): boolean {
     return true;
   }
 
-  override rules() {
+  rules() {
     return {
       current_password: "required",
       password: "required|min:8|confirmed",
