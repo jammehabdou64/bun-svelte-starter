@@ -11,14 +11,17 @@ export class RegisteredUserController extends Controller {
 
   @Action()
   async store(request: RegisterRequest) {
-    const data = await request.validated();
+    const { name, email, password } = await request.validated();
+
     const user = await User.create({
-      name: String(data.name),
-      email: String(data.email),
-      password: String(data.password),
+      name: name,
+      email: email,
+      password: password,
     });
-    await Auth.login(request, user);
-    await user.sendEmailVerificationNotification();
+    await Auth.login(user);
+    defer(async () => {
+      await user.sendEmailVerificationNotification();
+    });
     return response().redirect("/email/verify").toResponse();
   }
 }
