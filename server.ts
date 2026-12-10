@@ -1,7 +1,3 @@
-import { env } from "javel-jcc/helpers";
 import { app } from "./bootstrap/app";
 
-const port = Number(env("PORT", 8000));
-const host = String(env("APP_HOST", "127.0.0.1"));
-
-await app.listen(port, host);
+await app.listen();

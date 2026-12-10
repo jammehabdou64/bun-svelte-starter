@@ -1,4 +1,18 @@
 #!/usr/bin/env bun
-import { app } from "./bootstrap/app";
+const args = process.argv.slice(2);
+if (args.includes("--version") || args.includes("-V")) {
+  let version = "";
+  try {
+    version = (await import("javel-jcc/Jcc-CLI/version")).JAVEL_VERSION;
+  } catch {
+    const packaged = (await Bun.file(
+      new URL("./node_modules/javel-jcc/package.json", import.meta.url),
+    ).json()) as { version?: string };
+    version = packaged.version ?? "";
+  }
+  console.log(version);
+  process.exit(0);
+}
 
+const { app } = await import("./bootstrap/app");
 await app.handleCommand(process.argv);

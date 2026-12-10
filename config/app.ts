@@ -75,5 +75,5 @@ export const app = {
   key: env("APP_KEY"),
 
   port: env("PORT", 8000),
-  hostname: env("HOSTNAME", "127.0.0.1"),
+  hostname: env("APP_HOST", env("HOSTNAME", "127.0.0.1")),
 };
