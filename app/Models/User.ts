@@ -1,8 +1,11 @@
 import { Authenticatable } from "javel-jcc/Auth/Authenticatable";
-import { Hash } from "javel-jcc";
 
 export class User extends Authenticatable {
   static table = "users";
+
+  /** Registration may assign these. Privilege columns stay blocked. */
+  protected fillable = ["name", "email", "password"];
+
   protected hidden = ["password"];
 
   declare id: number;

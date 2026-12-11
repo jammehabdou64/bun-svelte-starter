@@ -20,7 +20,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
     "axios": "^1.22.0",
-    "javel-jcc": "0.0.8",
+    "javel-jcc": "0.0.9",
     "laravel-vite-plugin": "^3.2.1",
     "svelte": "^5.60.2",
     "vite": "^8.4.2"

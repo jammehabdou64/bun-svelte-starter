@@ -1,9 +1,10 @@
 import { FormRequest } from "javel-jcc";
 
 export class RegisterRequest extends FormRequest<{
-  email: string;
   name: string;
+  email: string;
   password: string;
+  password_confirmation: string;
 }> {
   authorize(): boolean {
     return true;
