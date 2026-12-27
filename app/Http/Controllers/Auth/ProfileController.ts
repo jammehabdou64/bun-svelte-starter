@@ -13,7 +13,7 @@ export class ProfileController extends Controller {
   @Action()
   async update(request: ProfileUpdateRequest) {
     const data = await request.validated();
-    const user = await Auth.user(request);
+    const user = await Auth.user();
     if (!user) {
       return response().redirect("/login").toResponse();
     }
@@ -42,7 +42,7 @@ export class ProfileController extends Controller {
   async password(request: PasswordUpdateRequest) {
     const current = String(await request.validated("current_password"));
     const next = String(await request.validated("password"));
-    const user = await Auth.user(request);
+    const user = await Auth.user();
     if (!user || !(await Hash.check(current, user.getAuthPassword()))) {
       return (
         await response()
@@ -61,7 +61,7 @@ export class ProfileController extends Controller {
   @Action()
   async destroy(request: DeleteAccountRequest) {
     const password = String(await request.validated("password"));
-    const user = await Auth.user(request);
+    const user = await Auth.user();
     if (!user || !(await Hash.check(password, user.getAuthPassword()))) {
       return (
         await response()
@@ -69,7 +69,7 @@ export class ProfileController extends Controller {
           .withErrors({ password: "The password is incorrect." })
       ).toResponse();
     }
-    await Auth.logout(request);
+    await Auth.logout();
     await user.delete();
     return response().redirect("/").toResponse();
   }

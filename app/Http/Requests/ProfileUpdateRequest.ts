@@ -6,7 +6,7 @@ export class ProfileUpdateRequest extends FormRequest {
   }
 
   async rules() {
-    const user = await Auth.user(this);
+    const user = await Auth.user();
     const id = user?.getAuthIdentifier() ?? "0";
     return {
       name: "required",
