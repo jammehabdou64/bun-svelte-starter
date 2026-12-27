@@ -2,7 +2,7 @@
   import { Link, page } from "@inertiajs/svelte";
 
   const name = $derived(String(page.props.name ?? "Javel"));
-  const email = $derived(String((page.props.auth as { user?: { email?: string } | null } | undefined)?.user?.email ?? ""));
+  const email = $derived(String((page.props.auth as  { email?: string } | null  | undefined)?.email ?? ""));
 </script>
 
 <svelte:head>

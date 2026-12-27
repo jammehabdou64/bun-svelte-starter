@@ -2,7 +2,7 @@
   import { page, useForm } from "@inertiajs/svelte";
   import AuthenticatedLayout from "../../Layouts/AuthenticatedLayout.svelte";
 
-  const user = (page.props.auth as { user?: { name?: string; email?: string } | null } | undefined)?.user;
+  const user = (page.props.auth as  { name?: string; email?: string }  | undefined);
   const profile = useForm({ name: user?.name ?? "", email: user?.email ?? "" });
   const password = useForm({ current_password: "", password: "", password_confirmation: "" });
   const destroy = useForm({ password: "" });

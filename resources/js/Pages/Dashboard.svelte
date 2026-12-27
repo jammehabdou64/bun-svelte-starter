@@ -2,7 +2,7 @@
   import { page } from "@inertiajs/svelte";
   import AuthenticatedLayout from "../Layouts/AuthenticatedLayout.svelte";
 
-  const userName = $derived(String((page.props.auth as { user?: { name?: string } | null } | undefined)?.user?.name ?? ""));
+  const userName = $derived(String((page.props.auth as { name?: string } | null  | undefined)?.name ?? ""));
   const status = $derived(
     (page.props.flash as { type?: string; message?: string } | undefined)?.type === "status"
       ? String((page.props.flash as { message?: string }).message ?? "")
